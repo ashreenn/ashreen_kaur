@@ -1,0 +1,62 @@
+<svg width="900" height="200" viewBox="0 0 900 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6C5CE7"/>
+      <stop offset="50%" stop-color="#00B894"/>
+      <stop offset="100%" stop-color="#0984E3"/>
+    </linearGradient>
+    <radialGradient id="dotGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00E5C0" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#00E5C0" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .stage-label { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 600; fill: #ffffff; }
+      .stage-node { fill: #161B22; stroke: url(#lineGrad); stroke-width: 3; }
+      .pulse { animation: pulse 6s ease-in-out infinite; }
+      @keyframes pulse {
+        0%, 83%, 100% { r: 9; opacity: 0.9; }
+        3% { r: 15; opacity: 1; }
+        6% { r: 9; opacity: 0.9; }
+      }
+    </style>
+  </defs>
+
+  <!-- base track -->
+  <line x1="60" y1="100" x2="840" y2="100" stroke="url(#lineGrad)" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>
+
+  <!-- stage nodes -->
+  <g>
+    <circle class="stage-node" cx="60"  cy="100" r="9"/>
+    <circle class="stage-node" cx="216" cy="100" r="9"/>
+    <circle class="stage-node" cx="372" cy="100" r="9"/>
+    <circle class="stage-node" cx="528" cy="100" r="9"/>
+    <circle class="stage-node" cx="684" cy="100" r="9"/>
+    <circle class="stage-node" cx="840" cy="100" r="9"/>
+  </g>
+
+  <!-- pulse rings triggered in sequence -->
+  <circle class="stage-node pulse" cx="60"  cy="100" r="9" style="animation-delay:0s"/>
+  <circle class="stage-node pulse" cx="216" cy="100" r="9" style="animation-delay:1s"/>
+  <circle class="stage-node pulse" cx="372" cy="100" r="9" style="animation-delay:2s"/>
+  <circle class="stage-node pulse" cx="528" cy="100" r="9" style="animation-delay:3s"/>
+  <circle class="stage-node pulse" cx="684" cy="100" r="9" style="animation-delay:4s"/>
+  <circle class="stage-node pulse" cx="840" cy="100" r="9" style="animation-delay:5s"/>
+
+  <!-- traveling glow dot -->
+  <circle r="14" fill="url(#dotGlow)">
+    <animateMotion dur="6s" repeatCount="indefinite"
+      path="M60,100 L216,100 L372,100 L528,100 L684,100 L840,100 L840,100" />
+  </circle>
+  <circle r="5" fill="#00E5C0">
+    <animateMotion dur="6s" repeatCount="indefinite"
+      path="M60,100 L216,100 L372,100 L528,100 L684,100 L840,100 L840,100" />
+  </circle>
+
+  <!-- labels -->
+  <text x="60"  y="140" text-anchor="middle" class="stage-label">Discover</text>
+  <text x="216" y="140" text-anchor="middle" class="stage-label">Define</text>
+  <text x="372" y="140" text-anchor="middle" class="stage-label">Prioritize</text>
+  <text x="528" y="140" text-anchor="middle" class="stage-label">Prototype</text>
+  <text x="684" y="140" text-anchor="middle" class="stage-label">Launch</text>
+  <text x="840" y="140" text-anchor="middle" class="stage-label">Iterate</text>
+</svg>
